@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>GWQVM 1.5.5 — 虚拟机管理器 · 官网</title>
-<meta name="description" content="GWQVM 是由 GWQ 工作室出品的虚拟机管理器。1.5.5 新增逃逸防护盾（C 原生实时监控，发现 QEMU 异常子进程立即终止并告警）、个性化窗口（主题色/亚克力/动画/字号/密度）、源码包随软件附带，并推送 GitHub。" />
+<title>GWQVM 1.5.6 — 虚拟机管理器 · 官网</title>
+<meta name="description" content="GWQVM 是由 GWQ 工作室出品的虚拟机管理器。1.5.6 修复 GOS/Aurora 等 Linux 镜像光盘引导失败（Linux 默认传统 BIOS、旧 UEFI 自动回落），修复防护盾阶段进程退出、硬件虚拟化保守回落软件模拟、小体积镜像识别与无声卡音频兜底。" />
 
-<meta name="gwqvm-version" content="1.5.5" />
-<meta name="gwqvm-setup" content="https://aka.doubaocdn.com/s/lUVhPC8oLz" />
-<meta name="gwqvm-setup-name" content="GWQVM-Setup-1.5.5.exe" />
-<meta name="gwqvm-setup-linux" content="https://aka.doubaocdn.com/s/THFjU9azHl" />
-<meta name="gwqvm-setup-linux-name" content="GWQVM-1.5.5-linux-x64.deb" />
+<meta name="gwqvm-version" content="1.5.6" />
+<meta name="gwqvm-setup" content="https://aka.doubaocdn.com/s/xlFPxg6YEp" />
+<meta name="gwqvm-setup-name" content="GWQVM-Setup-1.5.6.exe" />
+<meta name="gwqvm-setup-linux" content="https://aka.doubaocdn.com/s/5wuyzyDp38" />
+<meta name="gwqvm-setup-linux-name" content="GWQVM-1.5.6-linux-x64.deb" />
 <meta name="gwqvm-engine" content="https://aka.doubaocdn.com/s/Mwz7TkrrhH" />
 <meta name="gwqvm-engine-name" content="GWQVM 引擎包（Windows x64 · 含 TPM 2.0，52.2 MB）" />
-<meta name="gwqvm-date" content="2026-12-13" />
-<meta name="gwqvm-size" content="122.4 MB（Windows 安装包）" />
-<meta name="gwqvm-url" content="https://4kn1bh9hmb0jr.doubao.link/app/app_17kazktx2gp" />
-<meta name="gwqvm-notes" content="1.5.5：逃逸防护盾（C 原生进程实时盯守 QEMU 子进程，异常立即强制终止虚拟机并弹窗告警）；新增个性化分类（强调色/亚克力/动画/字号/密度）；安全启动检测并入一键体检；源码包随软件附带并推送 GitHub。1.5.4 修复真实机器安全启动失败（WHPX 不支持 SMM，自动切软件模拟）并新增内存守卫。1.5.3 起安全启动以 Standard Mode 运行，软件内检查更新、下载安装包、自动退出拉起安装。" />
+<meta name="gwqvm-date" content="2026-12-23" />
+<meta name="gwqvm-size" content="134.1 MB（Windows 安装包）" />
+<meta name="gwqvm-url" content="https://gwqdm.github.io/gwqvm-site/" />
+<meta name="gwqvm-notes" content="1.5.6：修复 GOS/Aurora 等 Linux 镜像光盘引导失败——Linux 家族默认传统 BIOS 引导，旧 UEFI 配置自动回落 BIOS；修复防护盾阶段 app 未定义导致的进程退出；硬件虚拟化检测缺失/未知时保守回落软件模拟 TCG，避免误走 WHPX 启动失败；镜像扫描体积下限放宽到 20MB，正确识别 GOS 光盘；无可用声卡时自动关闭音频并自动重试一次；补充声卡探测。1.5.5 逃逸防护盾、个性化窗口、源码随包附带并推送 GitHub。" />
 
 <style>
   :root{
@@ -142,7 +142,7 @@
       <a href="#faq">常见问题</a>
     </nav>
     <div class="sp"></div>
-    <div class="ver"><span class="dot"></span><span>v1.5.5 · 2026-12-13</span></div>
+    <div class="ver"><span class="dot"></span><span>v1.5.6 · 2026-12-23</span></div>
     <a class="btn pri" href="#download">下载</a>
   </div>
 </header>
@@ -170,7 +170,7 @@
     <a class="on" href="#overview">版本概览</a>
     <a href="#download">全部安装包</a>
     <a href="#engine">引擎包</a>
-    <a href="#changes">1.5.5 更新说明</a>
+    <a href="#changes">1.5.6 更新说明</a>
     <a href="#specs">系统要求</a>
     <a href="#faq">常见问题</a>
     <p class="grp" style="margin-top:14px">其他</p>
@@ -180,14 +180,14 @@
   <main>
     <section id="overview" class="card" style="overflow:hidden">
       <div class="summary">
-        <div><span>当前版本</span><b>1.5.5</b></div>
-        <div><span>发布日期</span><b>2026-12-13</b></div>
+        <div><span>当前版本</span><b>1.5.6</b></div>
+        <div><span>发布日期</span><b>2026-12-23</b></div>
         <div><span>安装包</span><b>4 个</b></div>
         <div><span>发行方</span><b>GWQ 工作室</b></div>
       </div>
       <div class="lead">
-        <b>逃逸防护盾</b>随每台虚拟机自动启动：C 语言原生进程实时盯守 QEMU，发现它意外创建子进程（虚拟机恶意代码逃逸到宿主的第一步）立即强制终止并弹窗告警；
-        设置新增 <b>个性化</b> 分类，主题色、亚克力质感、动画速度、字号、界面密度随心调。<span class="tag new">1.5.5</span>
+        <b>Linux 镜像引导修复</b>：GOS / Aurora 等 Linux 光盘现在默认走传统 BIOS 引导，旧 UEFI 配置自动回落，不再卡在固件外壳；
+        同时加固 <b>防护盾</b> 启动链路、硬件虚拟化保守回落与无声卡音频兜底。<span class="tag new">1.5.6</span>
       </div>
     </section>
 
@@ -199,34 +199,34 @@
       <div class="row">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.2 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg></div>
         <div class="main">
-          <div class="name">GWQVM-Setup-1.5.5.exe</div>
-          <div class="meta"><span>Windows 10 / 11 · 64 位</span><i>·</i><span>123.8 MB</span><i>·</i><span>内置 QEMU + TPM 2.0 + 安全启动固件 + 逃逸防护盾</span><i>·</i><span>MD5 6de36341…</span></div>
+          <div class="name">GWQVM-Setup-1.5.6.exe</div>
+          <div class="meta"><span>Windows 10 / 11 · 64 位</span><i>·</i><span>134.1 MB</span><i>·</i><span>内置 QEMU + TPM 2.0 + 安全启动固件 + 逃逸防护盾</span><i>·</i><span>MD5 fa155eac…</span></div>
         </div>
-        <a class="btn pri" href="https://aka.doubaocdn.com/s/lUVhPC8oLz">下载</a>
+        <a class="btn pri" href="https://aka.doubaocdn.com/s/xlFPxg6YEp">下载</a>
       </div>
       <div class="row">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 9.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM16.5 9.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM6 11h12v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM8.5 7.5 7 5.5M15.5 7.5 17 5.5M7.5 16.5v3M16.5 16.5v3"/></svg></div>
         <div class="main">
-          <div class="name">GWQVM-Android-1.5.5.apk</div>
+          <div class="name">GWQVM-Android-1.5.6.apk</div>
           <div class="meta"><span>Android 7.0 及以上</span><i>·</i><span>404 KB</span><i>·</i><span>引擎包应用内下载</span><i>·</i><span>已签名 GWQ Studio</span></div>
         </div>
-        <a class="btn" href="https://aka.doubaocdn.com/s/KsGvBMVlNZ">下载</a>
+        <a class="btn" href="https://aka.doubaocdn.com/s/n7rkUvAOGq">下载</a>
       </div>
       <div class="row">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2zM4.5 7.2 12 11.5l7.5-4.2M12 11.5V21"/></svg></div>
         <div class="main">
-          <div class="name">GWQVM-1.5.5-linux-x64.deb</div>
-          <div class="meta"><span>Debian / Ubuntu / Mint</span><i>·</i><span>74.5 MB</span><i>·</i><span>依赖系统 QEMU / swtpm</span><i>·</i><span>安全启动需 OVMF secboot 固件</span></div>
+          <div class="name">GWQVM-1.5.6-linux-x64.deb</div>
+          <div class="meta"><span>Debian / Ubuntu / Mint</span><i>·</i><span>78.3 MB</span><i>·</i><span>依赖系统 QEMU / swtpm</span><i>·</i><span>安全启动需 OVMF secboot 固件</span></div>
         </div>
-        <a class="btn" href="https://aka.doubaocdn.com/s/THFjU9azHl">下载</a>
+        <a class="btn" href="https://aka.doubaocdn.com/s/5wuyzyDp38">下载</a>
       </div>
       <div class="row">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2zM4.5 7.2 12 11.5l7.5-4.2M12 11.5V21"/></svg></div>
         <div class="main">
-          <div class="name">GWQVM-1.5.5-linux-x64.rpm</div>
-          <div class="meta"><span>Fedora / RHEL / Rocky / openSUSE</span><i>·</i><span>74.4 MB</span><i>·</i><span>依赖系统 QEMU / swtpm</span></div>
+          <div class="name">GWQVM-1.5.6-linux-x64.tar.gz</div>
+          <div class="meta"><span>任意发行版 · 便携压缩包</span><i>·</i><span>110.7 MB</span><i>·</i><span>解压即用</span><i>·</i><span>依赖系统 QEMU / swtpm</span></div>
         </div>
-        <a class="btn" href="https://aka.doubaocdn.com/s/77WPNLESS3">下载</a>
+        <a class="btn" href="https://aka.doubaocdn.com/s/lomEULm23I">下载</a>
       </div>
     </div>
 
@@ -238,10 +238,10 @@
       <div class="row">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h6"/></svg></div>
         <div class="main">
-          <div class="name">GWQVM-source-1.5.5.zip</div>
-          <div class="meta"><span>全平台源代码包</span><i>·</i><span>710 KB</span><i>·</i><span>Windows / Linux / Android / 官网 / 防护盾 guard.c</span></div>
+          <div class="name">GWQVM-source-1.5.6.zip</div>
+          <div class="meta"><span>全平台源代码包</span><i>·</i><span>6.06 MB</span><i>·</i><span>Windows / Linux / Android / 官网 / 防护盾 guard.c</span></div>
         </div>
-        <a class="btn" href="https://aka.doubaocdn.com/s/51lxyVCzfO">下载</a>
+        <a class="btn" href="https://aka.doubaocdn.com/s/vDZPHGhHAU">下载</a>
       </div>
       <div class="row">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.4M12 18.1v2.4M3.5 12h2.4M18.1 12h2.4M5.9 5.9l1.7 1.7M16.4 16.4l1.7 1.7M18.1 5.9l-1.7 1.7M7.6 16.4l-1.7 1.7"/></svg></div>
@@ -254,24 +254,18 @@
     </div>
 
     <div class="h" id="changes">
-      <h2>1.5.5 更新说明</h2>
-      <p>逃逸防护盾 · 个性化 · 源码打包 · 安全启动检测进一键体检</p>
+      <h2>1.5.6 更新说明</h2>
+      <p>Linux 镜像引导修复 · 防护盾链路加固 · 加速保守回落 · 音频与小镜像兜底</p>
     </div>
     <div class="card pad">
       <ul class="clean">
-        <li><b>逃逸防护盾（1.5.5 重点）：</b>每台虚拟机启动时自动拉起 C 语言原生防护进程，实时扫描 QEMU 的子进程。QEMU 正常运行从不创建子进程，一旦出现（虚拟机逃逸利用的第一步）立即记录、击杀该子进程并强制终止这台虚拟机，同时界面弹出红色告警。可在「设置 → 个性化」里开关（默认开启）。</li>
-        <li><b>个性化窗口：</b>设置新增「个性化」分类——强调色（8 种纯色，默认浅蓝）、亚克力/液态玻璃开关、动画速度三档、界面字号三档、界面密度三档、开机 Logo 开关，全部点一下即时生效。</li>
-        <li><b>安全启动并入一键体检：</b>「总览与体检 → 全部检查」里的第 15 项就是安全启动检测，固件、微软签名库、Standard Mode 一次查清。</li>
-        <li><b>源代码打包交付：</b>源码包随软件附带（安装目录 source 文件夹），官网也提供独立下载；同时推送到 GitHub 的 GWQVM 项目。</li>
-        <li><b>上一版修复真实机器安全启动起不来：</b>WHPX 硬件加速不支持 SMM（QEMU 直接报 “System Management Mode not supported by this hypervisor” 退出）。现在打开安全启动会自动改用软件模拟并给出提示，不会再点启动就失败。</li>
-        <li><b>内存守卫：</b>虚拟机内存超过宿主机物理内存、或超过当前可用内存时，启动前会在控制台明确警告——这是 “cannot set up guest memory” 与 WHPX “No space left on device” 的常见原因。</li>
-        <li><b>检查更新更抗干扰：</b>新增备用抓取通道，杀软/代理拦截证书链（ERR_CERT_AUTHORITY_INVALID）时自动换通道，检查更新与安装包下载都能走通。</li>
-        <li><b>安全启动（Secure Boot）真正可用：</b>随包内置 EDK2 secure 固件 <code>gwq-ovmf-secboot-code.fd</code> 与已并入微软 PK / KEK / db 的变量库 <code>gwq-ovmf-secboot-vars.fd</code>。虚拟机「设置 → 启动 → 安全启动」打开即用，固件以 <b>Standard Mode</b> 运行，实测 Security Boot State = Enabled。</li>
-        <li><b>启动参数对齐：</b>开启安全启动时强制 <code>-machine q35,smm=on</code> 与 <code>-global driver=cfi.pflash01,property=secure,value=on</code>，并单独使用 <code>&lt;id&gt;-vars-sb.fd</code> 变量库——否则同一份 528 KB 的 vars 会被当成“没变化”而不刷新，密钥写不进去，永远停在 Setup Mode。</li>
-        <li><b>安全启动检测面板：</b>设置 → 安全芯片 2.0 里新增「安全启动（Secure Boot）」区块，一键检测固件与微软签名库是否就绪；统一体检新增第 15 项「安全启动」。</li>
-        <li><b>软件内更新闭环：</b>「检查更新」不再打开浏览器。点「立即更新」在软件内下载安装包，显示进度、速度与断点续传；下载完成自动关闭当前程序并拉起安装向导。</li>
-        <li><b>更新前保护虚拟机：</b>若有一台或多台虚拟机正在运行，先弹窗列出它们，让用户选「立即更新」（一并停止虚拟机）或「稍后更新」（安装包保留，可在「设置 → 关于与更新」里再装）。</li>
-        <li><b>只发安装包：</b>页面与软件内更新都只提供安装版，不再提供免安装 zip / AppImage。</li>
+        <li><b>Linux 光盘引导修复（1.5.6 重点）：</b>GOS / Aurora 等 Linux 镜像此前走内置 OVMF 无法引导光盘，停在 UEFI 外壳。Linux 家族预设默认改用传统 BIOS 引导；旧配置仍写 UEFI 且未开安全启动时，启动前自动回落到 BIOS，不再卡在固件界面。</li>
+        <li><b>修复防护盾阶段进程退出：</b>补齐主进程 electron 模块引用，修复防护盾判定阶段 <code>app is not defined</code> 同步抛错导致 QEMU 起来后进程被杀的问题。</li>
+        <li><b>硬件虚拟化保守回落：</b>仅在确认真实 VT-x / AMD-V 可用时才走 WHPX；检测缺失、未知或关闭时一律回落软件模拟 <code>tcg,thread=multi</code>，避免误走 WHPX 直接启动失败。</li>
+        <li><b>小体积镜像正确识别：</b>本地镜像扫描体积下限由 100 MB 放宽到 20 MB，60 MB 级的 GOS 光盘不再被跳过；镜像名匹配 <code>gos / aurora</code> 自动归类为 Linux。</li>
+        <li><b>无声卡音频兜底：</b>启动前探测声卡，没有可用声卡时主动关闭音频；音频设备初始化失败自动关闭音频并重试一次，不再反复重试刷屏。</li>
+        <li><b>沿用 1.5.5 能力：</b>C 原生逃逸防护盾、个性化窗口（主题色 / 亚克力 / 动画 / 字号 / 密度）、安全启动检测并入一键体检、软件内检查更新并下载安装包后自动退出拉起安装；有虚拟机运行时先弹窗提示「立即更新 / 稍后更新」。</li>
+        <li><b>只发安装包：</b>页面与软件内更新都只提供安装版，不提供免安装 zip / AppImage。</li>
       </ul>
     </div>
 
@@ -286,7 +280,7 @@
           <tr><td>系统</td><td>Windows 10 / 11 64 位（8.1 及以上可运行）</td><td>任意主流发行版 x86_64；Android 7.0+</td></tr>
           <tr><td>CPU</td><td>支持 VT-x / AMD-V 并已在 BIOS 开启</td><td>需要 <code>qemu-system-x86_64</code>（含 <code>tpm-crb</code>）与 <code>swtpm</code></td></tr>
           <tr><td>内存</td><td>宿主 8 GB 起，虚拟机留 4 GB 以上</td><td>宿主 4 GB 起</td></tr>
-          <tr><td>磁盘</td><td>安装约 400 MB，虚拟机磁盘另算</td><td>deb / rpm 约 73 MB</td></tr>
+          <tr><td>磁盘</td><td>安装约 400 MB，虚拟机磁盘另算</td><td>deb 约 79 MB / tar.gz 约 111 MB</td></tr>
           <tr><td>网络</td><td>检查更新与镜像下载需联网；虚拟机不联网也能开机</td><td>同上</td></tr>
         </tbody>
       </table>
@@ -299,7 +293,7 @@
     <div>
       <details open>
         <summary>安全启动打开后，Windows 11 里还是显示“安全启动未启用”？</summary>
-        <p>先确认这台虚拟机是 <b>UEFI</b> 固件（传统 BIOS 下安全启动不生效，开关会自动关闭）。再确认安装的是 1.5.5 及以上：1.5.3 在真实 Windows 机器上若走 WHPX 加速会启动失败，1.5.5 已自动切换为软件模拟。另外这台机器的宿主机内存要够：8 GB 内存的电脑不要把虚拟机内存拉到 8 GB 以上，否则 QEMU 会报 “cannot set up guest memory” 起不来。</p>
+        <p>先确认这台虚拟机是 <b>UEFI</b> 固件（传统 BIOS 下安全启动不生效，开关会自动关闭）。再确认安装的是 1.5.5 及以上：1.5.3 在真实 Windows 机器上若走 WHPX 加速会启动失败，1.5.5 起已自动切换为软件模拟。另外这台机器的宿主机内存要够：8 GB 内存的电脑不要把虚拟机内存拉到 8 GB 以上，否则 QEMU 会报 “cannot set up guest memory” 起不来。</p>
       </details>
       <details>
         <summary>点了「立即更新」，为什么程序自己关了？</summary>
@@ -332,7 +326,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>GWQVM · 由 GWQ 工作室出品 · 本页发布版本 v1.5.5</span>
+    <span>GWQVM · 由 GWQ 工作室出品 · 本页发布版本 v1.5.6</span>
     <span>安装包版 · 不含免安装版 · 检查更新读取本页版本声明</span>
   </div>
 </footer>
