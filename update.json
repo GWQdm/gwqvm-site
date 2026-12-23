@@ -1,0 +1,17 @@
+{
+  "version": "1.5.6",
+  "date": "2026-12-23",
+  "size": "134.1 MB（Windows 安装包）",
+  "url": "https://gwqdm.github.io/gwqvm-site/",
+  "notes": "1.5.6：修复 GOS/Aurora 等 Linux 镜像光盘引导失败——Linux 家族默认传统 BIOS 引导，旧 UEFI 配置自动回落 BIOS；修复防护盾阶段 app 未定义导致的进程退出；硬件虚拟化检测缺失/未知时保守回落软件模拟 TCG；镜像扫描体积下限放宽到 20MB，正确识别 GOS 光盘；无可用声卡时自动关闭音频并自动重试一次。",
+  "setup": "https://aka.doubaocdn.com/s/xlFPxg6YEp",
+  "setupName": "GWQVM-Setup-1.5.6.exe",
+  "setupLinux": "https://aka.doubaocdn.com/s/5wuyzyDp38",
+  "setupLinuxName": "GWQVM-1.5.6-linux-x64.deb",
+  "tarGz": "https://aka.doubaocdn.com/s/lomEULm23I",
+  "tarGzName": "GWQVM-1.5.6-linux-x64.tar.gz",
+  "android": "https://aka.doubaocdn.com/s/n7rkUvAOGq",
+  "androidName": "GWQVM-Android-1.5.6.apk",
+  "source": "https://aka.doubaocdn.com/s/vDZPHGhHAU",
+  "sourceName": "GWQVM-source-1.5.6.zip"
+}
