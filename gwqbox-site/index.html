@@ -31,7 +31,7 @@
 
 <main>
 <section class="hero wrap">
-  <div class="badge">v1.1.0 · 2026-12-25</div>
+  <div class="badge">v1.1.1 · 2026-12-25</div>
   <h1>在电脑和手机上<br>跑完整的 Linux 桌面</h1>
   <p class="lede">GWQ 容器把系统镜像、容器运行时和远程桌面打包进一个纯色、干净的客户端：下载镜像、一键开容器、每个桌面独立窗口，鼠标键盘直接进容器。</p>
   <div class="hero-actions">
@@ -40,7 +40,7 @@
   </div>
   <p class="meta">Windows 10/11 x64 · 安装版 Setup · 4.3 MB · 当前用户安装，无需管理员权限</p>
   <figure class="hero-shot">
-    <img src="https://aka.doubaocdn.com/s/zpy3DBpGTt" alt="GWQ 容器主界面：容器列表与新建容器" width="1180" height="780">
+    <img src="https://aka.doubaocdn.com/s/iTUqpI0kCA" alt="GWQ 容器主界面：容器列表与新建容器" width="1180" height="780">
     <figcaption>容器页：每个容器是一套独立 Linux 桌面，可同时运行、各自独立窗口。</figcaption>
   </figure>
 </section>
@@ -80,11 +80,11 @@
   <p class="section-sub">以下都是应用运行时直接截的窗口画面，没有做效果图。</p>
   <div class="grid shots">
     <figure class="shot card">
-      <img src="https://aka.doubaocdn.com/s/3Bt29jTMzB" alt="镜像库页面" loading="lazy">
+      <img src="https://aka.doubaocdn.com/s/G7QTo4zuki" alt="镜像库页面" loading="lazy">
       <figcaption><strong>镜像库</strong>：官方镜像与自定义地址，下载完直接新建容器。</figcaption>
     </figure>
     <figure class="shot card">
-      <img src="https://aka.doubaocdn.com/s/6GCrh26Xog" alt="设置页面" loading="lazy">
+      <img src="https://aka.doubaocdn.com/s/dtmDb1BDEY" alt="设置页面" loading="lazy">
       <figcaption><strong>设置</strong>：主题跟随系统、主色、下载线程、更新检查都在这里。</figcaption>
     </figure>
     <figure class="shot card">
@@ -92,16 +92,8 @@
       <figcaption><strong>更新弹窗</strong>：启动即检查，也可每 30 分钟自动检查；可以稍后，也可以跳过这个版本。</figcaption>
     </figure>
     <figure class="shot card">
-      <img src="https://aka.doubaocdn.com/s/r4tSkcwpig" alt="反馈时选择邮箱" loading="lazy">
-      <figcaption><strong>反馈选邮箱</strong>：系统邮件应用或网页邮箱任选，内容与日志自动带好。</figcaption>
-    </figure>
-    <figure class="shot card phone">
-      <img src="https://aka.doubaocdn.com/s/sEhBkecJ4j" alt="Android 端容器页" loading="lazy">
-      <figcaption><strong>手机端首页</strong>：底部导航，容器卡片一屏操作。</figcaption>
-    </figure>
-    <figure class="shot card phone">
-      <img src="https://aka.doubaocdn.com/s/Zv9ZZoO75U" alt="Android 端桌面查看" loading="lazy">
-      <figcaption><strong>手机端桌面</strong>：全屏画面 + Esc/Tab/Ctrl/Alt/Shift/Win 按键条。</figcaption>
+      <img src="https://aka.doubaocdn.com/s/rvju4kmVe5" alt="发送反馈弹窗" loading="lazy">
+      <figcaption><strong>发送反馈</strong>：内容与日志自动带好，收件地址固定且不在界面显示。</figcaption>
     </figure>
   </div>
 </section>
@@ -126,10 +118,10 @@
 <section id="download" class="wrap section">
   <div class="download-panel">
     <div class="download-copy">
-      <h2>下载 GWQ 容器 1.1.0</h2>
+      <h2>下载 GWQ 容器 1.1.1</h2>
       <p>Windows 只提供安装版 Setup，不提供免安装压缩包。安装到当前用户目录，自动创建桌面与开始菜单快捷方式，可在「应用和功能」里卸载。</p>
-      <a class="primary-btn on-color" href="https://aka.doubaocdn.com/s/SkTVqPQagn" rel="noopener">下载 Windows 安装程序（.exe）</a>
-      <p class="fine">文件名 <code>GWQ-Container-Setup-1.1.0.exe</code> · 4.3 MB · SHA256 <code id="sha">04b29f4a4c24a26b4384dfb7dd8e4faa761f2ae7611a3abc3924b8eef585958a</code></p>
+      <a class="primary-btn on-color" href="https://aka.doubaocdn.com/s/0jlu2xNh7M" rel="noopener">下载 Windows 安装程序（.exe）</a>
+      <p class="fine">文件名 <code>GWQ-Container-Setup-1.1.1.exe</code> · 4.3 MB · SHA256 <code id="sha">30ab0b1d6f9caac2f9c960de2f497fcc950d7b5d6762103f787a23f2b5687371</code></p>
     </div>
     <div class="download-side">
       <h3>其它平台</h3>
@@ -142,6 +134,15 @@
 <section id="changelog" class="wrap section">
   <h2>更新日志</h2>
   <div class="card changelog">
+    <div class="ver">
+      <span class="ver-no">1.1.1</span><span class="ver-date">2026-12-25</span>
+    </div>
+    <ul>
+      <li>修复镜像下载失败：桌面端改用系统 TLS（Windows schannel / Linux OpenSSL），Android 使用内置根证书。</li>
+      <li>移除界面内的 AI 助手入口与设置项；模型接口改为可选的 agent.json 配置文件，不在应用内显示。</li>
+      <li>反馈收件地址写死，界面不显示、不可修改；安装包与文档不再公开该地址。</li>
+      <li>新增可选的本机代理接口，供外部 AI 查看/启停容器与转发模型请求（默认关闭、需 token、仅 127.0.0.1）。</li>
+    </ul>
     <div class="ver">
       <span class="ver-no">1.1.0</span><span class="ver-date">2026-12-25</span>
     </div>
@@ -169,7 +170,7 @@
     <details><summary>怎么跳过某个版本？</summary><p>更新弹窗里点「跳过此版本」，之后只有更高版本才会再提醒。想恢复提醒，可在设置里清空跳过记录（或直接等下一个版本）。</p></details>
     <details><summary>更新包下载很慢怎么办？</summary><p>下载走的是软件内多线程分段，速度取决于你的网络与下载源。可以在设置里把并发线程调高（家庭宽带建议 8–16）。</p></details>
     <details><summary>为什么网站没有免安装版？</summary><p>为了避免解压后缺少运行时、路径不对导致启动失败，Windows 只提供安装版 Setup；Linux 提供 deb，Android 提供 APK。</p></details>
-    <details><summary>反馈发到哪里？</summary><p>发到 <a href="mailto:we17811313@qq.com">we17811313@qq.com</a>，会自动附上最近 200 行运行日志，方便定位问题。</p></details>
+    <details><summary>反馈发到哪里？</summary><p>通过应用内「发送反馈」直接发送，收件地址由程序固定，不对外显示；会自动附上最近 200 行运行日志。</p></details>
   </div>
 </section>
 </main>
@@ -182,7 +183,7 @@
     </div>
     <div class="footer-links">
       <a href="https://github.com/GWQdm/gwqbox-site" target="_blank" rel="noopener">GitHub 仓库</a>
-      <a href="mailto:we17811313@qq.com">we17811313@qq.com</a>
+      <a href="#faq">反馈方式</a>
       <a href="#download">下载</a>
     </div>
   </div>
